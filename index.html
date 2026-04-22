@@ -36,15 +36,38 @@
         </div>
     </div>
     <script>
-        const response = await fetch("https://example.org/post", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded",
-            },
-            // Automatically converted to "username=example&password=password"
-            body: new URLSearchParams({ username: "example", password: "password" }),
-            // …
-            });
+       document.getElementById('apiForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const method = document.getElementById('method').value;
+            const url = document.getElementById('url').value;
+            const bodyInput = document.getElementById('body').value;
+
+            document.getElementById('resultat').style.display = 'block';
+            document.getElementById('status').textContent = "En attente de la réponse...";
+            document.getElementById('responseBody').textContent = "";
+
+            let options = {
+                method: method
+            };
+
+            if (method !== 'GET' && bodyInput !== "") {
+                options.body = bodyInput;
+                options.headers = {
+                    'Content-Type': 'application/json'
+                };
+            }
+
+
+                const response = await fetch(url, options);
+                
+                document.getElementById('status').textContent = response.status;
+                
+                const texteReponse = await response.text();
+                document.getElementById('responseBody').textContent = texteReponse;
+                
+            
+        });
     </script>
 </body>
 </html>
